@@ -1,0 +1,30 @@
+server:
+  port: 8080 # 服务端口
+
+spring:
+  application:
+    name: DotMart
+
+  # 数据库连接配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/dotmart?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: root
+    password: root_dotmart
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # JPA (Hibernate) 配置
+  jpa:
+    # 自动更新表结构 (update(开发环境) 可以在修改 Entity 时自动同步字段，但不会删数据)
+    # 严格按照 .sql 文件不让程序改表，设为 none 或 validate(生产环境)
+    hibernate:
+      ddl-auto: validate
+    show-sql: true        # 在控制台打印 SQL 语句
+    properties:
+      hibernate:
+        format_sql: true  # 格式化打印的 SQL
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  # JSON 时间格式化 (解决前端显示时间差问题)
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
